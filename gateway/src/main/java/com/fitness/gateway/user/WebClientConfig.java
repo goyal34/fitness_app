@@ -1,6 +1,6 @@
 package com.fitness.gateway.user;
 
-import org.springframework.cloud.client.loadbalancer.LoadBalanced;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -9,15 +9,16 @@ import org.springframework.web.reactive.function.client.WebClient;
 public class WebClientConfig {
 
     @Bean
-    @LoadBalanced
     public WebClient.Builder webClientBuilder() {
         return WebClient.builder();
     }
 
     @Bean
-    public WebClient userServiceWebClient(WebClient.Builder webClientBuilder) {
+    public WebClient userServiceWebClient(
+            WebClient.Builder webClientBuilder,
+            @Value("${services.user-url:${USER_SERVICE_URL:http://USER-SERVICE}}") String userServiceUrl) {
         return webClientBuilder
-                .baseUrl("http://USER-SERVICE")
+                .baseUrl(userServiceUrl)
                 .build();
     }
 }

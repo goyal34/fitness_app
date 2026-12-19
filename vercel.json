@@ -1,0 +1,48 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "fitness-app-frontend",
+      "framework": "vite",
+      "outputDirectory": "dist"
+    },
+    "gateway": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.gateway",
+      "bindings": [
+        { "type": "service", "service": "user-service", "format": "url", "env": "USER_SERVICE_URL" },
+        { "type": "service", "service": "activity-service", "format": "url", "env": "ACTIVITY_SERVICE_URL" },
+        { "type": "service", "service": "ai-service", "format": "url", "env": "AI_SERVICE_URL" }
+      ]
+    },
+    "user-service": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.userservice"
+    },
+    "activity-service": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.activityservice",
+      "bindings": [
+        { "type": "service", "service": "user-service", "format": "url", "env": "USER_SERVICE_URL" }
+      ]
+    },
+    "ai-service": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.aiservice"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": { "service": "gateway" }
+    },
+    {
+      "source": "/(.*)",
+      "destination": { "service": "frontend" }
+    }
+  ]
+}
