@@ -2,7 +2,7 @@ FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /workspace
 COPY pom.xml .
 COPY eureka eureka
-RUN mvn -pl eureka package -DskipTests
+RUN mvn -f eureka/pom.xml package -DskipTests
 
 FROM eclipse-temurin:17-jre
 COPY --from=build /workspace/eureka/target/eureka-0.0.1-SNAPSHOT.jar /app/app.jar

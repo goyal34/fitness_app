@@ -3,7 +3,8 @@ WORKDIR /workspace
 COPY pom.xml .
 COPY fitness-common fitness-common
 COPY aiservice aiservice
-RUN mvn -pl aiservice -am package -DskipTests
+RUN mvn -f fitness-common/pom.xml install -DskipTests \
+    && mvn -f aiservice/pom.xml package -DskipTests
 
 FROM eclipse-temurin:17-jre
 COPY --from=build /workspace/aiservice/target/aiservice-0.0.1-SNAPSHOT.jar /app/app.jar

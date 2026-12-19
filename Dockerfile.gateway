@@ -3,7 +3,8 @@ WORKDIR /workspace
 COPY pom.xml .
 COPY fitness-common fitness-common
 COPY gateway gateway
-RUN mvn -pl gateway -am package -DskipTests
+RUN mvn -f fitness-common/pom.xml install -DskipTests \
+    && mvn -f gateway/pom.xml package -DskipTests
 
 FROM eclipse-temurin:17-jre
 COPY --from=build /workspace/gateway/target/gateway-0.0.1-SNAPSHOT.jar /app/app.jar

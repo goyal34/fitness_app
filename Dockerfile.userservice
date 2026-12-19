@@ -3,7 +3,8 @@ WORKDIR /workspace
 COPY pom.xml .
 COPY fitness-common fitness-common
 COPY userservice userservice
-RUN mvn -pl userservice -am package -DskipTests
+RUN mvn -f fitness-common/pom.xml install -DskipTests \
+    && mvn -f userservice/pom.xml package -DskipTests
 
 FROM eclipse-temurin:17-jre
 COPY --from=build /workspace/userservice/target/userservice-0.0.1-SNAPSHOT.jar /app/app.jar
