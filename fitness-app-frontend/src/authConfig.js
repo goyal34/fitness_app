@@ -1,5 +1,5 @@
-const KEYCLOAK = 'http://localhost:8181/realms/fitness-oauth2/protocol/openid-connect';
-const APP_URL = 'http://localhost:5173';
+const KEYCLOAK = `${import.meta.env.VITE_KEYCLOAK_URL || 'http://localhost:8181'}/realms/fitness-oauth2/protocol/openid-connect`;
+const APP_URL = window.location.origin;
 
 export const authConfig = {
     clientId: 'oauth2-pkce-client',

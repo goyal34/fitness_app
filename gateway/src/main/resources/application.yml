@@ -3,3 +3,21 @@ spring:
     name: api-gateway
   config:
     import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: ${USER_SERVICE_URL:http://USER-SERVICE}
+          predicates:
+            - Path=/api/users/**
+        - id: activity-service
+          uri: ${ACTIVITY_SERVICE_URL:http://ACTIVITY-SERVICE}
+          predicates:
+            - Path=/api/activities/**
+        - id: ai-service
+          uri: ${AI_SERVICE_URL:http://AI-SERVICE}
+          predicates:
+            - Path=/api/recommendations/**
+
+server:
+  port: ${PORT:8080}
